@@ -7,7 +7,7 @@ Generate typed Blood records and builders from JSON Schema.
 With [Blood 0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28), run:
 
 ```sh
-blood pkg add github:zachgrayio/blood-jsonschema@v0.1.0
+blood pkg add github:zachgrayio/blood-jsonschema@v0.1.0 --name jsonschema
 ```
 
 Review any requested dependency grants, then run `blood pkg lock` and commit `package.lock`. The package name is `jsonschema`.
