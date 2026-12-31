@@ -69,3 +69,16 @@ test "a pointer to an inline nullable property reuses its exact enum" {
     assert code.contains("Item.with_label(move x: Item, value: ItemName)")
     assert code.split("pub enum ").len() == 2
 }
+
+test "map values with constraints or non-Copy types copy out of map views" {
+    let schema = std.json.Value.parse(r#"{
+        "type":"object",
+        "properties":{
+            "labels":{"type":"object","additionalProperties":{"type":"string","maxLength":10}},
+            "groups":{"type":"object","additionalProperties":{"type":"array","items":{"type":"string"}}}
+        }
+    }"#)?
+    let code = generate(schema, "example", "Bag")?
+    assert code.contains("encode_BagLabelsItem(item.to_owned())?")
+    assert code.contains("encode_BagGroupsItem(item.to_owned())")
+}

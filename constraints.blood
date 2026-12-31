@@ -63,6 +63,7 @@ priv fn collection(mut g: Generator, root: std.json.Value, node: std.json.Value,
         }
         let value = if child.name == "std.json.Value" { "item" }
             else if child.name == "str" && child.encoder == "" { "std.json.Value.Str { value: item.to_owned() }" }
+            else if !child.copies { expression(child, "item.to_owned()") }
             else { expression(child, "item") }
         body.push("        if x.get_view(key) is .Some(item) { out.push(key, $value) }\n    }\n    out.finish()\n")
     }
